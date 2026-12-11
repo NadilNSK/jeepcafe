@@ -1,5 +1,7 @@
 export { BrandLogo } from './brand/BrandLogo'
+export { Footer } from './layout/Footer'
 export { Navbar } from './layout/Navbar'
+export { ContactSection } from './sections/ContactSection'
 export { GallerySection } from './sections/GallerySection'
 export { HeroSection } from './sections/HeroSection'
 export { MenuSection } from './sections/MenuSection'

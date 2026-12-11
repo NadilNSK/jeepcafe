@@ -46,10 +46,10 @@ export function Navbar() {
   }
 
   const handleCallClick = (event) => {
+    setMobileOpen(false)
     if (CONTACT_INFO.phoneHref) return
     event.preventDefault()
     setActiveId('contact')
-    setMobileOpen(false)
     scrollToSection('contact', 76)
   }
 

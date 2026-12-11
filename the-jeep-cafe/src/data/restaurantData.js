@@ -11,14 +11,44 @@ export const NAV_LINKS = [
 ]
 
 export const CONTACT_INFO = {
-  restaurantName: 'THE JEEP CAFE',
+  restaurantName: 'The Jeep Cafe',
   location: 'Balangoda, Sri Lanka',
-  /**
-   * Populate phoneHref (e.g. 'tel:+94...') when the official venue phone number is provided.
-   * When null, the Call Us CTA scrolls smoothly to the #contact section.
-   */
-  phoneHref: null,
-  phoneDisplay: null,
+  addressLine1: 'Colombo - Ratnapura - Wellawaya - Batticaloa Road,',
+  addressLine2: 'Balangoda 70100, Sri Lanka.',
+  fullAddress:
+    'Colombo - Ratnapura - Wellawaya - Batticaloa Road, Balangoda 70100, Sri Lanka.',
+  phoneDisplay: '0452 289 760',
+  phoneInternational: '+94 45 228 9760',
+  phoneHref: 'tel:+94452289760',
+  plusCode: 'JMMX+JJ Balangoda',
+  rating: '4.7 / 5',
+  reviewsCount: 106,
+  averagePrice: 'LKR 1,000–2,000 per person',
+  closingTime: 'Listed closing time: 10 PM',
+  serviceOptions: ['Dine-in', 'Takeaway', 'Delivery'],
+  directionsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Jeep+Cafe+Balangoda',
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=The+Jeep+Cafe+Balangoda+Sri+Lanka&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  fallbackPreviewImage: {
+    src: '/images/branding/shopfront-signboard-exterior.jpg',
+    alt: 'THE JEEP CAFE storefront in Balangoda, Sri Lanka',
+  },
+}
+
+export const CONTACT_SECTION_CONTENT = {
+  eyebrow: '05 — COME FIND US',
+  headline: 'Your Table Is Waiting.',
+  description:
+    'Drop by The Jeep Cafe for delicious food, a relaxing atmosphere and memorable moments with family and friends.',
+}
+
+export const FOOTER_CONTENT = {
+  brandIntro: 'Good food. Golden moments. Experience The Jeep Cafe in Balangoda.',
+  visitLines: [
+    'Balangoda, Sri Lanka.',
+    'Listed closing time: 10 PM.',
+    'Dine-in, Takeaway and Delivery.',
+  ],
 }
 
 export const HERO_CONTENT = {
@@ -140,12 +170,4 @@ export const OUR_STORY_CONTENT = {
   ],
 }
 
-export const UPCOMING_SECTIONS = [
-  {
-    id: 'contact',
-    eyebrow: 'Visit & Connect',
-    title: 'Find Us in Balangoda',
-    subtitle:
-      'Directions, opening hours, and direct telephone booking details will be presented here in the upcoming contact & footer build.',
-  },
-]
+
