@@ -142,13 +142,6 @@ export const OUR_STORY_CONTENT = {
 
 export const UPCOMING_SECTIONS = [
   {
-    id: 'menu',
-    eyebrow: 'Culinary Menu',
-    title: 'Starters, Soups, Noodles & Specialties',
-    subtitle:
-      'Authentic Sri Lankan & Asian kitchen classics priced in LKR — interactive category menu arriving in the next section build.',
-  },
-  {
     id: 'gallery',
     eyebrow: 'Atmosphere & Plates',
     title: 'Inside The Jeep Cafe',

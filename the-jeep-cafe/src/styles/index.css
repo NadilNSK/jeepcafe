@@ -125,3 +125,12 @@
 .jc-gold-hairline {
   background: var(--jc-gradient-gold-rule);
 }
+
+.jc-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.jc-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
