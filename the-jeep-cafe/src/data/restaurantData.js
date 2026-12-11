@@ -142,13 +142,6 @@ export const OUR_STORY_CONTENT = {
 
 export const UPCOMING_SECTIONS = [
   {
-    id: 'gallery',
-    eyebrow: 'Atmosphere & Plates',
-    title: 'Inside The Jeep Cafe',
-    subtitle:
-      'Explore our open-air forest balcony, A-frame glass lounge, and freshly plated dishes — curated visual gallery arriving in the next section build.',
-  },
-  {
     id: 'contact',
     eyebrow: 'Visit & Connect',
     title: 'Find Us in Balangoda',

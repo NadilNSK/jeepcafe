@@ -2,6 +2,7 @@ import {
   Card,
   Container,
   Divider,
+  GallerySection,
   HeroSection,
   MenuSection,
   Navbar,
@@ -12,7 +13,7 @@ import { UPCOMING_SECTIONS } from '../data/restaurantData'
 
 /**
  * Primary landing page rendering the sticky Navbar, HeroSection, OurStorySection,
- * MenuSection, and remaining section anchors for Gallery and Contact.
+ * MenuSection, GallerySection, and Contact placeholder section.
  */
 export function HomePage() {
   return (
@@ -25,6 +26,8 @@ export function HomePage() {
         <OurStorySection />
 
         <MenuSection />
+
+        <GallerySection />
 
         {UPCOMING_SECTIONS.map((section) => (
           <section
