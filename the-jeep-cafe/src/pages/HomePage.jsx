@@ -1,9 +1,17 @@
-import { Card, Container, Divider, HeroSection, Navbar, SectionHeading } from '../components'
+import {
+  Card,
+  Container,
+  Divider,
+  HeroSection,
+  Navbar,
+  OurStorySection,
+  SectionHeading,
+} from '../components'
 import { UPCOMING_SECTIONS } from '../data/restaurantData'
 
 /**
- * Primary landing page rendering the sticky Navbar, full-screen HeroSection,
- * and section anchors supporting smooth navigation and active section tracking.
+ * Primary landing page rendering the sticky Navbar, HeroSection, OurStorySection,
+ * and remaining section anchors supporting smooth navigation and active section tracking.
  */
 export function HomePage() {
   return (
@@ -13,14 +21,16 @@ export function HomePage() {
       <main>
         <HeroSection />
 
-        {UPCOMING_SECTIONS.map((section, index) => (
+        <OurStorySection />
+
+        {UPCOMING_SECTIONS.map((section) => (
           <section
             key={section.id}
             id={section.id}
             className="py-24 sm:py-28 scroll-mt-16"
           >
             <Container>
-              {index > 0 ? <Divider ornament className="mb-16 sm:mb-20" /> : null}
+              <Divider ornament className="mb-16 sm:mb-20" />
               <Card padding="lg" className="space-y-4">
                 <SectionHeading
                   eyebrow={section.eyebrow}
