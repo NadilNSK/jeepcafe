@@ -45,13 +45,26 @@ the-jeep-cafe/
 
 The actual physical shop-front signboard is the official brand identity of **THE JEEP CAFE**.
 
-- **Primary close-up signboard image**: `media_1797006771785_13b78b58.jpg` (stored in `public/images/branding/shopfront-signboard-closeup.jpg`)
-- **Unclipped full exterior signboard images**: `media_1797006771788_109392ce.jpg` (stored in `public/images/branding/shopfront-signboard-exterior.jpg`) and `unnamed (3).jpg` (stored in `public/images/branding/shopfront-signboard-front-angle.jpg`)
+- **Original signboard master**: `media_1797008196768_5d870011.png` (`1024×341`, stored at `public/images/branding/the-jeep-cafe-logo-original.png`)
+- **Shop-front reference photos**: `media_1797006771785_13b78b58.jpg` / `media_1797008248495_f6f3d893.jpg` (`shopfront-signboard-closeup.jpg`), `media_1797006771788_109392ce.jpg` (`shopfront-signboard-exterior.jpg`), and `unnamed (3).jpg` (`shopfront-signboard-front-angle.jpg`)
+- **Prepared logo derivatives (alpha-extracted directly from the original master)**:
+  - `public/images/branding/logo-main.png` (`618×312`) — Main desktop navbar & hero lockup
+  - `public/images/branding/logo-footer.png` (`642×334`) — Footer lockup with generous breathing padding
+  - `public/images/branding/logo-mobile.png` (`618×203`) — Compact horizontal wordmark (`THE JEEP - cafe —`) for mobile headers
+  - `public/images/branding/logo-emblem.png` (`214×110`) — Standalone 7-slot Jeep front grille emblem
+  - `public/favicon/favicon-32x32.png`, `favicon.png`, `apple-touch-icon.png` — Original cream Jeep grille emblem centered on `#100D0A`
 - **Visual identity**:
   - Top emblem: Off-white/cream 7-slot Jeep front grille silhouette with round headlamps and indicator cutouts.
-  - Primary wordmark: Bold uppercase serif **`THE JEEP`** in off-white/cream.
-  - Secondary wordmark: Flowing cursive script **`cafe`** beneath `THE JEEP`, flanked by horizontal cream accent bars, mounted on dark charcoal corrugated metal cladding.
+  - Primary wordmark: Bold uppercase serif **`THE JEEP`** in off-white/cream (`#FDEFD9`).
+  - Secondary wordmark: Flowing cursive script **`cafe`** beneath `THE JEEP`, flanked by horizontal cream accent bars.
 - **Strict guidelines**: Never invent a replacement logo, create a generic `J` icon, alter the typography or spelling of `THE JEEP CAFE`, or replace the emblem with AI-generated branding.
+
+## Design System & Reusable Primitives
+
+- **Colors**: Primary Background (`#100D0A`), Secondary Background (`#21170F`), Dark Brown (`#332319`), Gold Accent (`#C9A66B`), Light Gold (`#E3C58F`), Warm Cream (`#F2EDE4`)
+- **Typography**: Headings in **Cormorant Garamond**, Body in **DM Sans**
+- **Tokens**: `src/styles/index.css` (`@theme`) and `src/data/designTokens.js`
+- **Components**: `BrandLogo`, `Button`, `Card`, `Badge`, `Container`, `Divider`, `SectionHeading` (exported from `src/components/index.js`)
 
 ## Asset Categories
 
