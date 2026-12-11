@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, ImageOff, X } from 'lucide-react'
 import { BRAND_MOTION } from '../../data/designTokens'
 import { BrandLogo } from '../brand/BrandLogo'
 import { Badge } from '../ui/Badge'
+import { OptimizedImage } from '../ui/OptimizedImage'
 
 /**
  * Fullscreen dark lightbox modal with keyboard navigation (Escape, ArrowLeft, ArrowRight),
@@ -137,12 +138,18 @@ export function GalleryLightbox({ items, activeIndex, onClose, onNavigate }) {
                       </p>
                     </div>
                   ) : (
-                    <img
+                    <OptimizedImage
                       src={currentItem.src}
                       alt={currentItem.alt}
+                      width={currentItem.width}
+                      height={currentItem.height}
+                      sizes="(max-width: 768px) 88vw, 70vw"
+                      priority
+                      showFallback={false}
                       onLoad={() => setImgState({ src: currentItem.src, status: 'loaded' })}
                       onError={() => setImgState({ src: currentItem.src, status: 'error' })}
-                      className="max-h-[68vh] sm:max-h-[72vh] w-auto max-w-[88vw] md:max-w-[70vw] object-contain"
+                      className="flex items-center justify-center"
+                      imgClassName="max-h-[68vh] sm:max-h-[72vh] w-auto max-w-[88vw] md:max-w-[70vw] object-contain"
                     />
                   )}
                 </motion.div>

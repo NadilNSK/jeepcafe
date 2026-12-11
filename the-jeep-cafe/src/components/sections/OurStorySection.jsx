@@ -20,6 +20,7 @@ import { Badge } from '../ui/Badge'
 import { Card } from '../ui/Card'
 import { Container } from '../ui/Container'
 import { Divider } from '../ui/Divider'
+import { OptimizedImage } from '../ui/OptimizedImage'
 import { SectionHeading } from '../ui/SectionHeading'
 
 const ICON_MAP = {
@@ -78,6 +79,8 @@ function AnimatedStatValue({ value, decimals = 0, suffix = '' }) {
  * Balangoda photographs, verified ratings, highlights, and 7 guest amenity cards.
  */
 export function OurStorySection() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <section
       id="our-story"
@@ -114,15 +117,22 @@ export function OurStorySection() {
 
               {/* Primary Restaurant Atmosphere Photo */}
               <div className="group relative overflow-hidden rounded-2xl border border-gold/25 bg-surface shadow-[0_24px_56px_-18px_rgba(0,0,0,0.88)] aspect-[4/5]">
-                <motion.img
-                  src={OUR_STORY_CONTENT.images.primary.src}
-                  alt={OUR_STORY_CONTENT.images.primary.alt}
-                  initial={{ scale: 1.07 }}
+                <motion.div
+                  initial={prefersReducedMotion ? false : { scale: 1.07 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 1.1, ease: BRAND_MOTION.easeLuxury }}
-                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
+                  className="h-full w-full"
+                >
+                  <OptimizedImage
+                    src={OUR_STORY_CONTENT.images.primary.src}
+                    alt={OUR_STORY_CONTENT.images.primary.alt}
+                    width={OUR_STORY_CONTENT.images.primary.width}
+                    height={OUR_STORY_CONTENT.images.primary.height}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    imgClassName="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </motion.div>
 
                 {/* Cinematic Bottom Vignette */}
                 <div
@@ -159,10 +169,13 @@ export function OurStorySection() {
               >
                 <div className="group overflow-hidden rounded-xl border border-gold/35 bg-surface p-1.5 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.94)]">
                   <div className="relative aspect-[16/11] overflow-hidden rounded-lg">
-                    <img
+                    <OptimizedImage
                       src={OUR_STORY_CONTENT.images.secondary.src}
                       alt={OUR_STORY_CONTENT.images.secondary.alt}
-                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      width={OUR_STORY_CONTENT.images.secondary.width}
+                      height={OUR_STORY_CONTENT.images.secondary.height}
+                      sizes="(max-width: 640px) 100vw, 288px"
+                      imgClassName="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div
                       aria-hidden="true"

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronDown, Compass } from 'lucide-react'
 import { BRAND_MOTION } from '../../data/designTokens'
 import { HERO_CONTENT } from '../../data/restaurantData'
@@ -6,12 +6,15 @@ import { scrollToSection } from '../../hooks/useScrollState'
 import { BrandLogo } from '../brand/BrandLogo'
 import { Button } from '../ui/Button'
 import { Container } from '../ui/Container'
+import { OptimizedImage } from '../ui/OptimizedImage'
 
 /**
  * Full-screen cinematic homepage hero featuring supplied restaurant food photography,
  * dark atmospheric gradient overlay, authentic Jeep grille crest, staggered typography, and CTAs.
  */
 export function HeroSection() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <section
       id="home"
@@ -21,20 +24,29 @@ export function HeroSection() {
       {/* Full-Width Background Photograph with Slow Ken Burns Zoom */}
       <motion.div
         aria-hidden="true"
-        initial={{ scale: 1.03 }}
-        animate={{ scale: 1.11 }}
-        transition={{
-          duration: 22,
-          repeat: Infinity,
-          repeatType: 'reverse',
-          ease: 'easeInOut',
-        }}
-        className="absolute inset-0 will-change-transform"
+        initial={prefersReducedMotion ? false : { scale: 1.03 }}
+        animate={prefersReducedMotion ? undefined : { scale: 1.11 }}
+        transition={
+          prefersReducedMotion
+            ? undefined
+            : {
+                duration: 22,
+                repeat: Infinity,
+                repeatType: 'reverse',
+                ease: 'easeInOut',
+              }
+        }
+        className="absolute inset-0 will-change-transform bg-espresso"
       >
-        <img
+        <OptimizedImage
           src={HERO_CONTENT.backgroundImage.src}
           alt={HERO_CONTENT.backgroundImage.alt}
-          className="h-full w-full object-cover object-center brightness-[0.82] contrast-[1.06] saturate-[1.06]"
+          width={HERO_CONTENT.backgroundImage.width}
+          height={HERO_CONTENT.backgroundImage.height}
+          sizes="100vw"
+          priority
+          showFallback={false}
+          imgClassName="h-full w-full object-cover object-center brightness-[0.82] contrast-[1.06] saturate-[1.06]"
         />
       </motion.div>
 
@@ -66,7 +78,7 @@ export function HeroSection() {
             }}
             className="inline-flex flex-wrap items-center gap-3.5"
           >
-            <BrandLogo variant="emblem" size="sm" />
+            <BrandLogo variant="emblem" size="sm" priority />
             <span className="h-px w-8 bg-gold/55" aria-hidden="true" />
             <span className="font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-gold-light">
               The Jeep Cafe · {HERO_CONTENT.eyebrow}
@@ -180,8 +192,12 @@ export function HeroSection() {
       >
         <span className="font-sans text-[10px] uppercase tracking-[0.26em]">Scroll</span>
         <motion.span
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          animate={prefersReducedMotion ? undefined : { y: [0, 5, 0] }}
+          transition={
+            prefersReducedMotion
+              ? undefined
+              : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+          }
           className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-gold/30 bg-surface/55 group-hover:border-gold-light/65 transition-colors"
         >
           <ChevronDown className="h-3.5 w-3.5 text-gold-light" />

@@ -19,6 +19,7 @@ import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { Container } from '../ui/Container'
 import { Divider } from '../ui/Divider'
+import { OptimizedImage } from '../ui/OptimizedImage'
 import { SectionHeading } from '../ui/SectionHeading'
 
 const SERVICE_ICONS = {
@@ -263,10 +264,15 @@ export function ContactSection() {
                   aria-hidden={mapState === 'loaded'}
                   className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center"
                 >
-                  <img
+                  <OptimizedImage
                     src={CONTACT_INFO.fallbackPreviewImage.src}
                     alt={CONTACT_INFO.fallbackPreviewImage.alt}
-                    className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
+                    width={CONTACT_INFO.fallbackPreviewImage.width}
+                    height={CONTACT_INFO.fallbackPreviewImage.height}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    showFallback={false}
+                    className="absolute inset-0 h-full w-full"
+                    imgClassName="h-full w-full object-cover object-center opacity-35"
                   />
                   <div
                     aria-hidden="true"

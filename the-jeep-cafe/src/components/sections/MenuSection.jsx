@@ -7,6 +7,7 @@ import { Badge } from '../ui/Badge'
 import { Card } from '../ui/Card'
 import { Container } from '../ui/Container'
 import { Divider } from '../ui/Divider'
+import { OptimizedImage } from '../ui/OptimizedImage'
 import { SectionHeading } from '../ui/SectionHeading'
 
 const CATEGORY_ICON_MAP = {
@@ -160,10 +161,13 @@ export function MenuSection() {
                   }}
                   className="group relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-espresso"
                 >
-                  <img
+                  <OptimizedImage
                     src={activeCategory.featuredImage.src}
                     alt={activeCategory.featuredImage.alt}
-                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    width={activeCategory.featuredImage.width}
+                    height={activeCategory.featuredImage.height}
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    imgClassName="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
 
                   <div
@@ -204,10 +208,13 @@ export function MenuSection() {
                     key={img.src}
                     className="group relative aspect-[16/10] overflow-hidden rounded-lg border border-gold/15 bg-canvas"
                   >
-                    <img
+                    <OptimizedImage
                       src={img.src}
                       alt={img.alt}
-                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      width={img.width}
+                      height={img.height}
+                      sizes="(max-width: 1024px) 50vw, 20vw"
+                      imgClassName="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div
                       aria-hidden="true"

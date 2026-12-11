@@ -32,6 +32,8 @@ export const CONTACT_INFO = {
   fallbackPreviewImage: {
     src: '/images/branding/shopfront-signboard-exterior.jpg',
     alt: 'THE JEEP CAFE storefront in Balangoda, Sri Lanka',
+    width: 224,
+    height: 298,
   },
 }
 
@@ -69,6 +71,8 @@ export const HERO_CONTENT = {
   backgroundImage: {
     src: '/images/food/seafood-mixed-fried-rice-closeup.jpg',
     alt: 'Signature fried rice platter served at THE JEEP CAFE in Balangoda',
+    width: 219,
+    height: 156,
   },
 }
 
@@ -86,11 +90,15 @@ export const OUR_STORY_CONTENT = {
       src: '/images/interior/balcony-terrace-forest-view.jpg',
       alt: 'Open-air covered terrace dining overlooking lush greenery at THE JEEP CAFE in Balangoda',
       caption: 'Open-Air Canopy Terrace · Balangoda',
+      width: 224,
+      height: 298,
     },
     secondary: {
       src: '/images/interior/terrace-dining-wall-logo.jpg',
       alt: 'Interior dining space showing THE JEEP wall emblem and scenic terrace view',
       caption: 'Indoor Lounge & Terrace',
+      width: 219,
+      height: 156,
     },
   },
   highlights: [

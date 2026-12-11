@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { MapPin, Menu, Phone, X } from 'lucide-react'
 import { BRAND_MOTION } from '../../data/designTokens'
 import { CONTACT_INFO, NAV_LINKS } from '../../data/restaurantData'
@@ -18,6 +18,7 @@ export function Navbar() {
   const isScrolled = useScrolled(36)
   const [activeId, setActiveId] = useActiveSection(SECTION_IDS, 150)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     if (!mobileOpen) return undefined
@@ -72,10 +73,10 @@ export function Navbar() {
             className="inline-flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
           >
             <span className="hidden md:inline-flex">
-              <BrandLogo variant="main" size="sm" />
+              <BrandLogo variant="main" size="sm" priority />
             </span>
             <span className="md:hidden inline-flex">
-              <BrandLogo variant="mobile" size="sm" />
+              <BrandLogo variant="mobile" size="sm" priority />
             </span>
           </a>
 
@@ -89,7 +90,7 @@ export function Navbar() {
                     <a
                       href={`#${link.id}`}
                       onClick={(event) => handleNavigate(event, link.id)}
-                      aria-current={isActive ? 'page' : undefined}
+                      aria-current={isActive ? 'location' : undefined}
                       className={`relative py-2 font-sans text-[13px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline-none focus-visible:text-gold-light ${
                         isActive ? 'text-gold-light' : 'text-cream/85 hover:text-gold-light'
                       }`}
@@ -166,9 +167,9 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
           >
             <motion.nav
-              initial={{ opacity: 0, y: -16 }}
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}
               transition={{ duration: BRAND_MOTION.durationBase, ease: BRAND_MOTION.easeLuxury }}
               onClick={(event) => event.stopPropagation()}
               className="mt-20 border-b border-gold/20 bg-canvas/95 backdrop-blur-xl shadow-[0_24px_64px_-16px_rgba(0,0,0,0.95)]"
@@ -180,10 +181,10 @@ export function Navbar() {
                     return (
                       <motion.li
                         key={link.id}
-                        initial={{ opacity: 0, x: -12 }}
+                        initial={prefersReducedMotion ? false : { opacity: 0, x: -12 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{
-                          delay: 0.05 + index * 0.045,
+                          delay: prefersReducedMotion ? 0 : 0.05 + index * 0.045,
                           duration: BRAND_MOTION.durationBase,
                           ease: BRAND_MOTION.easeLuxury,
                         }}
@@ -191,7 +192,7 @@ export function Navbar() {
                         <a
                           href={`#${link.id}`}
                           onClick={(event) => handleNavigate(event, link.id)}
-                          aria-current={isActive ? 'page' : undefined}
+                          aria-current={isActive ? 'location' : undefined}
                           className={`flex items-center justify-between rounded-lg px-4 py-3 font-display text-2xl font-medium transition-colors duration-250 ${
                             isActive
                               ? 'bg-surface/90 text-gold-light border border-gold/25'

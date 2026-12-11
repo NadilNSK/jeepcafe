@@ -47,6 +47,7 @@ const VARIANT_CONFIG = {
 export function BrandLogo({
   variant = 'main',
   size = 'md',
+  priority = false,
   to,
   className = '',
   imgClassName = '',
@@ -54,14 +55,23 @@ export function BrandLogo({
 }) {
   const config = VARIANT_CONFIG[variant] ?? VARIANT_CONFIG.main
   const heightClass = config.sizes[size] ?? config.sizes.md
+  const { src, webpSrc, width, height } = config.asset
 
   const image = (
-    <img
-      src={config.asset.src}
-      alt={alt}
-      draggable={false}
-      className={`w-auto ${heightClass} object-contain select-none transition-opacity duration-300 ${imgClassName}`}
-    />
+    <picture className="inline-flex items-center">
+      {webpSrc ? <source srcSet={webpSrc} type="image/webp" /> : null}
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        decoding={priority ? 'sync' : 'async'}
+        draggable={false}
+        className={`w-auto ${heightClass} object-contain select-none transition-opacity duration-300 ${imgClassName}`}
+      />
+    </picture>
   )
 
   if (to) {

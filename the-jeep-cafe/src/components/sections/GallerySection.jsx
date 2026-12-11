@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ImageOff, Maximize2 } from 'lucide-react'
 import { BRAND_MOTION } from '../../data/designTokens'
@@ -11,8 +11,12 @@ import { BrandLogo } from '../brand/BrandLogo'
 import { Badge } from '../ui/Badge'
 import { Container } from '../ui/Container'
 import { Divider } from '../ui/Divider'
+import { OptimizedImage } from '../ui/OptimizedImage'
 import { SectionHeading } from '../ui/SectionHeading'
-import { GalleryLightbox } from './GalleryLightbox'
+
+const GalleryLightbox = lazy(() =>
+  import('./GalleryLightbox').then((module) => ({ default: module.GalleryLightbox })),
+)
 
 /**
  * Individual gallery photograph card with fixed aspect container (zero CLS),
@@ -58,16 +62,16 @@ function GalleryCard({ item, index, forceAspectClass, onOpen }) {
             <span className="font-sans text-xs text-cream-muted">{item.title}</span>
           </div>
         ) : (
-          <img
+          <OptimizedImage
             src={item.src}
             alt={item.alt}
             width={item.width}
             height={item.height}
-            loading="lazy"
-            decoding="async"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            showFallback={false}
             onLoad={() => setStatus('loaded')}
             onError={() => setStatus('error')}
-            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+            imgClassName="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
         )}
 
@@ -106,6 +110,7 @@ function GalleryCard({ item, index, forceAspectClass, onOpen }) {
 export function GallerySection() {
   const [activeCategoryId, setActiveCategoryId] = useState('all')
   const [lightboxIndex, setLightboxIndex] = useState(null)
+  const [hasOpenedLightbox, setHasOpenedLightbox] = useState(false)
   const filterRefs = useRef({})
   const lastTriggerRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
@@ -125,6 +130,7 @@ export function GallerySection() {
 
   const handleOpenLightbox = (index, triggerEl) => {
     lastTriggerRef.current = triggerEl
+    setHasOpenedLightbox(true)
     setLightboxIndex(index)
   }
 
@@ -293,12 +299,16 @@ export function GallerySection() {
         </div>
       </Container>
 
-      <GalleryLightbox
-        items={filteredItems}
-        activeIndex={lightboxIndex}
-        onClose={handleCloseLightbox}
-        onNavigate={handleNavigateLightbox}
-      />
+      {hasOpenedLightbox ? (
+        <Suspense fallback={null}>
+          <GalleryLightbox
+            items={filteredItems}
+            activeIndex={lightboxIndex}
+            onClose={handleCloseLightbox}
+            onNavigate={handleNavigateLightbox}
+          />
+        </Suspense>
+      ) : null}
     </section>
   )
 }

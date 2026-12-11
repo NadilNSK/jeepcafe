@@ -29,15 +29,21 @@ export const MENU_CATEGORIES = [
       src: '/images/food/crispy-stir-fried-chicken-capsicum.jpg',
       alt: 'Crispy seasoned chicken starter platter with peppers and lettuce at THE JEEP CAFE',
       caption: 'Crispy seasoned plates & starters served at The Jeep Cafe',
+      width: 219,
+      height: 183,
     },
     supportingImages: [
       {
         src: '/images/food/crispy-calamari-onion-rings.jpg',
         alt: 'Crispy battered seafood platter garnished with fresh onion rings and lime',
+        width: 202,
+        height: 360,
       },
       {
         src: '/images/food/devilled-sweet-sour-chicken.jpg',
         alt: 'Glazed chicken starter dish with peppers and pineapple',
+        width: 203,
+        height: 152,
       },
     ],
     items: [
@@ -60,15 +66,21 @@ export const MENU_CATEGORIES = [
       src: '/images/restaurant/printed-main-menu-starter-soup.jpg',
       alt: 'Printed Main Menu at THE JEEP CAFE showing Starter and Soup listings',
       caption: 'From our printed Main Menu — Starters & Soups in LKR',
+      width: 224,
+      height: 298,
     },
     supportingImages: [
       {
         src: '/images/interior/evening-dining-hall-lights.jpg',
         alt: 'Warm evening dining room atmosphere at THE JEEP CAFE',
+        width: 202,
+        height: 360,
       },
       {
         src: '/images/food/fresh-lime-mint-watermelon-drinks.jpg',
         alt: 'Freshly prepared beverages at THE JEEP CAFE',
+        width: 202,
+        height: 270,
       },
     ],
     items: [
@@ -94,15 +106,21 @@ export const MENU_CATEGORIES = [
       src: '/images/food/mixed-fried-rice-condiments-table.jpg',
       alt: 'Table spread with freshly prepared main dish, house condiments, and lime cooler at THE JEEP CAFE',
       caption: 'Served fresh with house chili paste & table condiments',
+      width: 219,
+      height: 366,
     },
     supportingImages: [
       {
         src: '/images/food/spicy-shrimp-fried-rice-condiments.jpg',
         alt: 'Main table service with chili condiments at THE JEEP CAFE',
+        width: 202,
+        height: 270,
       },
       {
         src: '/images/food/devilled-meat-platter-spread.jpg',
         alt: 'Shared dining spread at THE JEEP CAFE in Balangoda',
+        width: 202,
+        height: 270,
       },
     ],
     items: [
@@ -133,15 +151,21 @@ export const MENU_CATEGORIES = [
       src: '/images/interior/terrace-dining-wall-logo.jpg',
       alt: 'Indoor and open-air terrace dining at THE JEEP CAFE in Balangoda',
       caption: 'Freshly prepared to order — relax on our terrace during the 30-minute prep',
+      width: 219,
+      height: 156,
     },
     supportingImages: [
       {
         src: '/images/food/fresh-lime-juice.jpg',
         alt: 'Chilled fresh lime juice served at THE JEEP CAFE',
+        width: 219,
+        height: 366,
       },
       {
         src: '/images/interior/aframe-lounge-glass-windows.jpg',
         alt: 'A-frame glass lounge seating at THE JEEP CAFE',
+        width: 202,
+        height: 270,
       },
     ],
     items: [
