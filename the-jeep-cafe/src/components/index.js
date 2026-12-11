@@ -1,4 +1,6 @@
 export { BrandLogo } from './brand/BrandLogo'
+export { Navbar } from './layout/Navbar'
+export { HeroSection } from './sections/HeroSection'
 export { Badge } from './ui/Badge'
 export { Button } from './ui/Button'
 export { Card } from './ui/Card'
