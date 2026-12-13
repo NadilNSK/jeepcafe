@@ -23,20 +23,24 @@ the-jeep-cafe/
 │   │   ├── interior/      # A-frame lounge, balcony terrace, dining hall views
 │   │   └── food/          # Fried rice platters, devilled dishes, calamari, fresh drinks
 │   ├── favicon/
-│   │   └── favicon.svg
-│   └── icons.svg
+│   │   ├── favicon-32x32.png
+│   │   ├── favicon.png
+│   │   └── apple-touch-icon.png
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── src/
 │   ├── assets/
 │   │   └── menu-screenshots/  # Google Maps menu screenshots (Starter, Soup, Noodles, Glass Noodles)
-│   ├── components/        # Reusable UI components
-│   ├── data/              # Structured menu, gallery, and venue data
-│   ├── hooks/             # Custom React hooks
-│   ├── pages/             # Route-level page components
-│   ├── styles/            # Global & Tailwind CSS stylesheets
+│   ├── components/        # Reusable UI, layout (Navbar, Footer), brand, and page sections
+│   ├── data/              # Structured menu, gallery, design tokens, and venue data
+│   ├── hooks/             # Scroll state and active section hooks
+│   ├── pages/             # HomePage and lazy-loaded DesignSystemPreview showcase
+│   ├── styles/            # Global & Tailwind CSS v4 theme tokens
 │   ├── App.jsx
 │   └── main.jsx
 ├── index.html
 ├── package.json
+├── vercel.json
 ├── vite.config.js
 └── README.md
 ```
@@ -64,7 +68,7 @@ The actual physical shop-front signboard is the official brand identity of **THE
 - **Colors**: Primary Background (`#100D0A`), Secondary Background (`#21170F`), Dark Brown (`#332319`), Gold Accent (`#C9A66B`), Light Gold (`#E3C58F`), Warm Cream (`#F2EDE4`)
 - **Typography**: Headings in **Cormorant Garamond**, Body in **DM Sans**
 - **Tokens**: `src/styles/index.css` (`@theme`) and `src/data/designTokens.js`
-- **Components**: `BrandLogo`, `Button`, `Card`, `Badge`, `Container`, `Divider`, `SectionHeading` (exported from `src/components/index.js`)
+- **Components**: `BrandLogo`, `Navbar`, `HeroSection`, `OurStorySection`, `MenuSection`, `GallerySection`, `GalleryLightbox` (lazy-loaded), `ContactSection`, `Footer`, `Badge`, `Button`, `Card`, `Container`, `Divider`, `OptimizedImage`, `SectionHeading` (exported from `src/components/index.js`)
 
 ## Asset Categories
 
@@ -75,6 +79,12 @@ The actual physical shop-front signboard is the official brand identity of **THE
 | Interior & Dining Spaces | `public/images/interior/` | Forest-view balcony terrace, indoor terrace wall logo, A-frame glass lounge, main dining hall & staircase, evening lighting |
 | Food & Beverages | `public/images/food/` | Chicken fried rice, Nasi Goreng, seafood & mixed fried rice, devilled meat & chicken, crispy calamari, chop suey plate, lime & watermelon coolers |
 | Menu Reference Screenshots | `src/assets/menu-screenshots/` | Four Google Maps menu screenshots covering Starter, Soup, Noodles, and Glass Noodles (LKR pricing) |
+
+## Deployment (Vercel)
+
+- Configured via `vercel.json` (`framework: "vite"`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`, SPA rewrites, immutable `/assets/` cache headers, and security headers).
+- No environment variables or API keys are required for the static build.
+- Before final production SEO submission: replace `YOUR_PRODUCTION_DOMAIN` in `index.html` (uncomment `<link rel="canonical">`), `public/robots.txt`, and `public/sitemap.xml` with your live Vercel or custom domain.
 
 ## Scripts
 

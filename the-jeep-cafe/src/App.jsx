@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { MotionConfig } from 'framer-motion'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { HomePage } from './pages/HomePage'
 
 const DesignSystemPreview = lazy(() =>
@@ -37,6 +37,7 @@ function App() {
             </Suspense>
           }
         />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </MotionConfig>
   )

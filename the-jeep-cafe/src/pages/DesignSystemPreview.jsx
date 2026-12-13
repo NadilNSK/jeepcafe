@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Check, Compass, MapPin, Sparkles, Utensils } from 'lucide-react'
 import {
@@ -36,6 +37,24 @@ const SURFACE_TESTS = [
  * prior to building full restaurant pages.
  */
 export function DesignSystemPreview() {
+  useEffect(() => {
+    const prevTitle = document.title
+    document.title = 'Design System — THE JEEP CAFE'
+
+    const robotsMeta = document.querySelector('meta[name="robots"]')
+    const prevRobots = robotsMeta?.getAttribute('content') ?? null
+    if (robotsMeta) {
+      robotsMeta.setAttribute('content', 'noindex, nofollow')
+    }
+
+    return () => {
+      document.title = prevTitle
+      if (robotsMeta && prevRobots) {
+        robotsMeta.setAttribute('content', prevRobots)
+      }
+    }
+  }, [])
+
   return (
     <div className="min-h-screen bg-canvas jc-canvas-ambient text-cream">
       {/* Compact Header Specimen */}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /design-system
+
+# Uncomment and replace YOUR_PRODUCTION_DOMAIN once your live domain is connected:
+# Sitemap: https://YOUR_PRODUCTION_DOMAIN/sitemap.xml
